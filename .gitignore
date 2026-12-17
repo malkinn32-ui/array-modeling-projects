@@ -1,0 +1,25 @@
+# Кэш и скомпилированные файлы Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Виртуальные окружения
+venv/
+env/
+.venv/
+
+# Временные файлы Jupyter / Colab
+.ipynb_checkpoints/
+
+# Локальные конфигурации IDE и ОС
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.env
+
+# Крупные необработанные файлы данных (кроме итоговых отчётов в data/)
+*.parquet
+*.h5
+*.zip
+data/raw_*
