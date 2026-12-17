@@ -1,0 +1,67 @@
+import os
+import random
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.stats import norm
+
+# Создаём папку assets, если её нет
+os.makedirs("assets", exist_ok=True)
+
+# Параметры симуляции
+random.seed(42)
+M = 12  # Рядов гвоздей
+N = M + 1  # Нижних столбцов
+num_balls = 1000
+p = 0.5
+
+# Моделирование падения шариков
+bins = [0] * N
+for _ in range(num_balls):
+  col = sum(1 for _ in range(M) if random.random() < p)
+  bins[col] += 1
+
+empirical_probs = [count / num_balls for count in bins]
+x_indices = list(range(N))
+
+# Теоретическая кривая нормального распределения
+mu = M * p
+sigma = np.sqrt(M * p * (1 - p))
+x_smooth = np.linspace(0, M, 200)
+y_theoretical = norm.pdf(x_smooth, loc=mu, scale=sigma)
+
+# Построение графика в оттенках серого
+plt.figure(figsize=(9, 5))
+
+plt.bar(
+    x_indices,
+    empirical_probs,
+    color="#A0A0A0",
+    edgecolor="#222222",
+    linewidth=1.1,
+    width=0.8,
+    label="Эмпирическая вероятность (1000 шариков)",
+)
+plt.plot(
+    x_smooth,
+    y_theoretical,
+    color="#111111",
+    linestyle="-",
+    linewidth=2.5,
+    label=f"Нормальное распределение N({mu}, {sigma**2:.1f})",
+)
+
+plt.title(
+    "Доска Гальтона: эмпирическое и нормальное распределение",
+    fontsize=12,
+    color="#111111",
+)
+plt.xlabel("Номер столбца (индекс ячейки)", color="#222222")
+plt.ylabel("Вероятность попадания", color="#222222")
+plt.xticks(x_indices)
+plt.grid(axis="y", linestyle=":", color="#CCCCCC")
+plt.legend(frameon=True, facecolor="#F5F5F5", edgecolor="#888888")
+
+plt.tight_layout()
+# Сохраняем ДО вызова plt.show()
+plt.savefig("assets/galton_board.png", dpi=300, bbox_inches="tight")
+plt.show()
