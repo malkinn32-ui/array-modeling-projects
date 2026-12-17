@@ -1,0 +1,65 @@
+import os
+import random
+import matplotlib.pyplot as plt
+
+os.makedirs("assets", exist_ok=True)
+
+# Генерация данных
+random.seed(42)
+N_SHOTS = 50
+SAFE_HEIGHT_LIMIT = 120.0
+
+heights = [round(random.uniform(50, 150), 1) for _ in range(N_SHOTS)]
+delays = [round(random.uniform(0, 10), 2) for _ in range(N_SHOTS)]
+
+# Разделяем залпы на безопасные и опасные
+safe_x = [d for d, h in zip(delays, heights) if h <= SAFE_HEIGHT_LIMIT]
+safe_y = [h for h in heights if h <= SAFE_HEIGHT_LIMIT]
+
+danger_x = [d for d, h in zip(delays, heights) if h > SAFE_HEIGHT_LIMIT]
+danger_y = [h for h in heights if h > SAFE_HEIGHT_LIMIT]
+
+# Построение графика в оттенках серого
+plt.figure(figsize=(9, 5))
+
+plt.scatter(
+    safe_x,
+    safe_y,
+    color="#888888",
+    edgecolor="#222222",
+    s=60,
+    marker="o",
+    label="Безопасные залпы (≤ 120 м)",
+)
+plt.scatter(
+    danger_x,
+    danger_y,
+    color="#111111",
+    edgecolor="#000000",
+    s=80,
+    marker="^",
+    label="Опасные залпы (> 120 м)",
+)
+
+plt.axhline(
+    y=SAFE_HEIGHT_LIMIT,
+    color="#333333",
+    linestyle="--",
+    linewidth=1.8,
+    label=f"Макс. безопасная высота ({SAFE_HEIGHT_LIMIT} м)",
+)
+
+plt.title(
+    "Безопасный эксперимент с фейерверком: высота взрыва во времени",
+    fontsize=12,
+    color="#111111",
+)
+plt.xlabel("Задержка запуска (секунды)", color="#222222")
+plt.ylabel("Высота взрыва (метры)", color="#222222")
+plt.grid(True, linestyle=":", color="#CCCCCC")
+plt.legend(frameon=True, facecolor="#F5F5F5", edgecolor="#888888")
+
+plt.tight_layout()
+# Сохраняем ДО вызова plt.show()
+plt.savefig("assets/firework_safety.png", dpi=300, bbox_inches="tight")
+plt.show()
