@@ -1,0 +1,42 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "SSw1m8nWG1yg"
+      },
+      "outputs": [],
+      "source": [
+        "import numpy as np\n",
+        "import pandas as pd\n",
+        "\n",
+        "stats_df = pd.DataFrame({\n",
+        "    \"Параметр\": [\"Высота взрыва (м)\", \"Радиус разлёта (м)\"],\n",
+        "    \"Медиана\": [np.median(heights), np.median(spreads)],\n",
+        "    \"Стандартное отклонение\": [\n",
+        "        np.std(heights, ddof=1),\n",
+        "        np.std(spreads, ddof=1),\n",
+        "    ],\n",
+        "    \"Дисперсия\": [np.var(heights, ddof=1), np.var(spreads, ddof=1)],\n",
+        "}).round(2)\n",
+        "\n",
+        "display(stats_df)  # В Colab/Jupyter выводит красиво отформатированную таблицу\n"
+      ]
+    }
+  ]
+}
